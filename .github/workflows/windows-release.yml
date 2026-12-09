@@ -24,7 +24,10 @@ jobs:
           $version=(Get-Content package.json -Raw | ConvertFrom-Json).version
           & scripts/Make-Portable.ps1
           & scripts/Make-Source.ps1
-          $process=Start-Process node_modules/electron/dist/electron.exe -ArgumentList 'scripts/export-claude.cjs','dist/claude-pack' -Wait -PassThru
+          node node_modules/electron/install.js
+          if($LASTEXITCODE -ne 0){throw 'Electron runtime preparation failed'}
+          $electron=Resolve-Path node_modules/electron/dist/electron.exe
+          $process=Start-Process -FilePath $electron -ArgumentList 'scripts/export-claude.cjs','dist/claude-pack' -WindowStyle Hidden -Wait -PassThru
           if($process.ExitCode -ne 0){throw 'Claude export failed'}
           Compress-Archive -Path dist/claude-pack/* -DestinationPath "dist/ZLHRS-Claude-Themes-$version.zip"
           $files=Get-ChildItem dist -File | Where-Object {$_.Name -match '^ZLHRS-.*\.(zip|exe|blockmap)$' -or $_.Name -eq 'latest.yml'}
