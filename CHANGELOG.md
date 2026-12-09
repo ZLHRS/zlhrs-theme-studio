@@ -1,3 +1,9 @@
+# 2.7.1 — Desktop fixes
+
+- Fixed ChatGPT taskbar shortcut association.
+- Removed sidebar decorations that overlapped conversation titles in all themes.
+- Included content-addressed Claude artwork refresh and updated repository links.
+
 # 2.7.0 — GPT + Claude
 
 Unified Studio for both apps, original Claude compositions and themed navigation, three independent shortcuts, new project and Claude icons, 99 themes and refreshed setup documentation.

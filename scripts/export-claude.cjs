@@ -2,7 +2,8 @@
 const {app,BrowserWindow}=require('electron');
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const dest=path.resolve(process.argv[2]||path.join(root,'dist/claude-code-2.6.11'));
+const version=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).version;
+const dest=path.resolve(process.argv[2]||path.join(root,'dist/claude-code-'+version));
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const mix=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
 app.whenReady().then(async()=>{
@@ -45,7 +46,7 @@ app.whenReady().then(async()=>{
   fs.writeFileSync(path.join(dest,'themes',id+'.css'),css);
   inventory.push({id,sourceId:t.id,name:t.name,mode:t.ascii?'animated-ascii':t.motion?'static-video-poster':'static',license:t.license});
  }
- fs.writeFileSync(path.join(dest,'inventory.json'),JSON.stringify({version:'2.6.11',target:'Claude Desktop / Code tab',themes:inventory},null,2)+'\n');
+ fs.writeFileSync(path.join(dest,'inventory.json'),JSON.stringify({version,target:'Claude Desktop / Code tab',themes:inventory},null,2)+'\n');
  fs.copyFileSync(path.join(root,'runtime/ascii/LICENSE'),path.join(dest,'ASCII-LICENSE.txt'));
  fs.copyFileSync(path.join(root,'runtime/ascii/NOTICE.md'),path.join(dest,'ASCII-NOTICE.md'));
  fs.copyFileSync(path.join(root,'docs/CLAUDE-CODE.md'),path.join(dest,'START-HERE.md'));

@@ -281,7 +281,7 @@ async function shortcut(kind='chat'){
   for(const directory of [desktop,programs]){
    await fs.mkdir(directory,{recursive:true});
    const file=path.join(directory,name+'.lnk');
-   const details={target:exe,args,cwd:path.dirname(exe),description:studio?'Выбор и настройка тем ZLHRS':name+' · сохранённая тема ZLHRS',icon,iconIndex:0};
+   const details={target:exe,args,cwd:path.dirname(exe),description:studio?'Выбор и настройка тем ZLHRS':name+' · сохранённая тема ZLHRS',icon,iconIndex:0,...(!studio&&!claude&&process.platform==='win32'?{appUserModelId:'OpenAI.Codex_2p2nqsd0c76g0!App'}:{})};
    const ok=shell.writeShortcutLink(file,await core.exists(file)?'update':'create',details);
    if(!ok)throw new Error('Windows не разрешила обновление ярлыка.');
    const saved=shell.readShortcutLink(file);

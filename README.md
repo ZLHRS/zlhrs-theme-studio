@@ -9,18 +9,18 @@
 
 ## Download
 
-**Version 2.7.0 supports ChatGPT and Claude Desktop in one Studio**, with 99 themes, 12 Live ASCII scenes, original-quality compositions, separate shortcuts and new project icons. [Release notes](docs/RELEASE-2.7.0.md).
+**Version 2.7.1 supports ChatGPT and Claude Desktop in one Studio**, with 99 themes, 12 Live ASCII scenes, original-quality compositions, separate shortcuts and new project icons. [Release notes](docs/RELEASE-2.7.1.md).
 
 | Your system | Ready-to-use download |
 | --- | --- |
-| Windows 10/11 · x64 | [Portable ZIP](https://github.com/ZLHRS/zlhrs-theme-studio/releases/download/v2.7.0/ZLHRS-Theme-Studio-2.7.0-win-x64-portable.zip) · [Installer](https://github.com/ZLHRS/zlhrs-theme-studio/releases/download/v2.7.0/ZLHRS-Theme-Studio-2.7.0-win-x64.exe) |
+| Windows 10/11 · x64 | [Portable ZIP](https://github.com/ZLHRS/zlhrs-theme-studio/releases/download/v2.7.1/ZLHRS-Theme-Studio-2.7.1-win-x64-portable.zip) · [Installer](https://github.com/ZLHRS/zlhrs-theme-studio/releases/download/v2.7.1/ZLHRS-Theme-Studio-2.7.1-win-x64.exe) |
 | Mac · Apple Silicon (M-series) | [Apple Silicon ZIP](https://github.com/ZLHRS/zlhrs-theme-studio/releases/download/v2.6.6/ZLHRS-Theme-Studio-2.6.6-mac-arm64.zip) |
 | Mac · Intel | [Intel ZIP](https://github.com/ZLHRS/zlhrs-theme-studio/releases/download/v2.6.6/ZLHRS-Theme-Studio-2.6.6-mac-x64.zip) |
 | Linux · x64 | [AppImage](https://github.com/ZLHRS/zlhrs-theme-studio/releases/download/v2.6.6/ZLHRS-Theme-Studio-2.6.6-linux-x86_64.AppImage) · [Debian/Ubuntu DEB](https://github.com/ZLHRS/zlhrs-theme-studio/releases/download/v2.6.6/ZLHRS-Theme-Studio-2.6.6-linux-amd64.deb) |
 
-Mac and Linux links above are older 2.6.6 builds; 2.7.0 is the Windows release.
+Mac and Linux links above are older 2.6.6 builds; 2.7.1 is the Windows release.
 
-[All 2.7.0 files and checksums →](https://github.com/ZLHRS/zlhrs-theme-studio/releases/tag/v2.7.0) · [Standalone Claude data-only archive](https://github.com/ZLHRS/zlhrs-theme-studio/releases/download/v2.7.0/ZLHRS-Claude-Themes-2.7.0.zip)
+[All 2.7.1 files and checksums →](https://github.com/ZLHRS/zlhrs-theme-studio/releases/tag/v2.7.1) · [Standalone Claude data-only archive](https://github.com/ZLHRS/zlhrs-theme-studio/releases/download/v2.7.1/ZLHRS-Claude-Themes-2.7.1.zip)
 
 The standalone Claude archive uses compressed pictures and static video posters. For original artwork, authored layouts and live theme controls, use the unified Studio.
 
@@ -161,3 +161,4 @@ npm start
 Run checks with `npm test`, `npm run test:integration`, and `npm run test:i18n-ui`. Build with `npm run dist`. On headless Linux, run UI checks through `xvfb-run -a`. Packaged builds are published in Releases, not committed to the source tree.
 
 </details>
+

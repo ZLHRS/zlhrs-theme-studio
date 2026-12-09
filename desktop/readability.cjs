@@ -1,4 +1,10 @@
 module.exports = `
+/* Decorative sidebar charms must never cover conversation titles. */
+html.codex-theme-studio .sidebar-item[data-app-action-sidebar-thread-selected="true"]::before,
+html.codex-theme-studio .app-shell-left-panel::after {
+ content: none !important;
+ display: none !important;
+}
 /* Keep theme artwork fully visible, including narrow layouts. */
 html.codex-theme-studio .main-surface:not(.main-surface .main-surface)::before,
 html.codex-theme-studio .main-surface:not(.main-surface .main-surface)::after {
