@@ -74,6 +74,7 @@ async function refreshThemes(){
 async function init(){
  if(app.isPackaged)await require('./theme-inventory.cjs').verify(root,app.getVersion());
  petCatalog=await pets.read(root);
+ if(!smoke)await require('./window-icon.cjs').start(root,app.getPath('userData')).catch(()=>{});
  const guardStartup=smoke?Promise.resolve():require('./legacy-guard.cjs').startLegacyGuard().then(value=>{legacyGuard=value;});
  guardStartup.catch(()=>{});
  personalRoot=path.join(app.getPath('userData'),'personal-themes');

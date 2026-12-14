@@ -1,3 +1,9 @@
+# 2.7.2 — Automatic ChatGPT icon recovery
+
+- Restore both native ChatGPT window icons automatically when the app resets them or recreates its window.
+- Keep recovery active while Studio is running, across packaged ChatGPT version changes.
+- Verify packaged recovery files and all theme assets before release; tolerate upload retries without publishing incomplete archives.
+
 # 2.7.1 — Desktop fixes
 
 - Fixed ChatGPT taskbar shortcut association.
